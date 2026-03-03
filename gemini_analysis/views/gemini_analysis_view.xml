@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Kế thừa form ticket -->
+        <record id="view_highlands_ticket_form_gemini" model="ir.ui.view">
+            <field name="name">highlands.ticket.form.gemini</field>
+            <field name="model">highlands.helpdesk.ticket</field>
+            <field name="inherit_id" ref="highland_helpdesk.view_helpdesk_ticket_form"/>
+            <field name="arch" type="xml">
+
+                <!-- Thêm nút phân tích -->
+                <xpath expr="//sheet" position="before">
+                    <button name="run_gemini_analysis"
+                            type="object"
+                            string="Phân tích AI"
+                            class="oe_highlight"/>
+                </xpath>
+
+                <!-- Hiển thị kết quả AI -->
+                <xpath expr="//sheet" position="inside">
+                    <group string="Kết quả phân tích AI">
+                        <field name="analysis_result" nolabel="1"/>
+                    </group>
+                </xpath>
+
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Partner Form View - Add Supplier Quality Rank -->
+    <record id="view_partner_form_supplier_rank" model="ir.ui.view">
+        <field name="name">res.partner.form.supplier.quality.rank</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm Supplier Quality Rank vào Purchase tab -->
+            <xpath expr="//group[@name='purchase']" position="inside">
+                <field name="x_supplier_quality_rank" 
+                       string="⭐ Supplier Quality Rank"
+                       widget="integer"
+                       readonly="1"
+                       help="Rank chất lượng của supplier (0-10). Rank cao hơn = supplier tốt hơn. Rank sẽ tự động giảm khi error rate > 10% trong quá trình nhận hàng. Mỗi vendor có rank riêng biệt."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Partner Tree View - Add Supplier Quality Rank Column -->
+    <record id="view_partner_tree_supplier_rank" model="ir.ui.view">
+        <field name="name">res.partner.tree.supplier.quality.rank</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <!-- Thêm cột Supplier Quality Rank -->
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="x_supplier_quality_rank" 
+                       string="⭐ Quality Rank"
+                       widget="integer"
+                       optional="hide"
+                       invisible="x_supplier_quality_rank == 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Partner Search View - Add Filter and Group By -->
+    <record id="view_partner_search_supplier_rank" model="ir.ui.view">
+        <field name="name">res.partner.search.supplier.quality.rank</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <!-- Thêm filter theo Supplier Quality Rank -->
+            <xpath expr="//filter[@name='supplier']" position="after">
+                <separator/>
+                <filter string="High Quality Rank Suppliers" 
+                        name="high_quality_rank_suppliers" 
+                        domain="[('x_supplier_quality_rank', '>=', 5)]"/>
+                <filter string="Low Quality Rank Suppliers" 
+                        name="low_quality_rank_suppliers" 
+                        domain="[('x_supplier_quality_rank', '>', 0), ('x_supplier_quality_rank', '&lt;', 3)]"/>
+                <filter string="Risk Suppliers (Quality)" 
+                        name="risk_quality_suppliers" 
+                        domain="[('x_supplier_quality_rank', '=', 0), ('x_supplier_quality_rank', '!=', False)]"/>
+            </xpath>
+            
+            <!-- Thêm vào group by -->
+            <xpath expr="//group" position="inside">
+                <filter string="Supplier Quality Rank" 
+                        name="group_supplier_quality_rank" 
+                        context="{'group_by': 'x_supplier_quality_rank'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

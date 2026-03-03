@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Stock Picking Form View -->
+    <record id="view_picking_form_supplier_risk" model="ir.ui.view">
+        <field name="name">stock.picking.form.supplier.risk</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <!-- Thêm vào form để hiển thị chi tiết -->
+            <xpath expr="//field[@name='priority']" position="after">
+                <field name="x_supplier_risk" 
+                       string="⚠️ Supplier Risk Flag"
+                       widget="boolean_toggle"
+                       invisible="picking_type_code != 'incoming'"
+                       readonly="1"
+                       help="Đánh dấu tự động khi supplier có error rate > 10%. Trường này được cập nhật tự động khi xử lý phạt chất lượng."/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Stock Picking Tree View -->
+    <record id="view_picking_tree_supplier_risk" model="ir.ui.view">
+        <field name="name">stock.picking.tree.supplier.risk</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <!-- Thêm cột vào tree view -->
+            <xpath expr="//field[@name='priority']" position="after">
+                <field name="x_supplier_risk" 
+                       string="Risk"
+                       widget="boolean_toggle"
+                       optional="hide"
+                       invisible="picking_type_code != 'incoming'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Stock Picking Kanban View -->
+    <record id="view_picking_kanban_supplier_risk" model="ir.ui.view">
+        <field name="name">stock.picking.kanban.supplier.risk</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.stock_picking_kanban"/>
+        <field name="arch" type="xml">
+            <!-- Thêm vào kanban card -->
+            <xpath expr="//field[@name='priority']" position="after">
+                <field name="x_supplier_risk" 
+                       invisible="picking_type_code != 'incoming'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search View: Thêm filter và search -->
+    <record id="view_picking_search_supplier_risk" model="ir.ui.view">
+        <field name="name">stock.picking.search.supplier.risk</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <!-- Thêm filter -->
+            <xpath expr="//filter[@name='to_do_transfers']" position="after">
+                <filter string="Supplier Risk" 
+                        name="supplier_risk" 
+                        domain="[('x_supplier_risk', '=', True), ('picking_type_code', '=', 'incoming')]"/>
+            </xpath>
+            
+            <!-- Thêm vào group by -->
+            <xpath expr="//group" position="inside">
+                <filter string="Supplier Risk" 
+                        name="group_supplier_risk" 
+                        context="{'group_by': 'x_supplier_risk'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

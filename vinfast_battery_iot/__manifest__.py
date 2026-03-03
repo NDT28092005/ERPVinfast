@@ -1,0 +1,22 @@
+{
+    'name': 'VinFast Battery IoT Billing',
+    'version': '1.0.0',
+    'summary': 'Receive ODO from vehicles and auto bill battery rental',
+    'category': 'Hidden',
+    'author': 'Team 1',
+    'website': 'https://example.com',
+    'license': 'LGPL-3',
+    'depends': ['base', 'fleet', 'account', 'crm'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/fleet_data.xml',
+        'views/fleet_vehicle_views.xml',
+        'views/battery_policy_views.xml',
+        'views/battery_log_views.xml',
+        'views/menu.xml',
+        'data/cron.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

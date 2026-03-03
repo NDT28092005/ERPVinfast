@@ -1,0 +1,31 @@
+<odoo>
+    <record id="view_vinfast_battery_policy_tree" model="ir.ui.view">
+        <field name="name">vinfast.battery.policy.tree</field>
+        <field name="model">vinfast.battery.policy</field>
+        <field name="arch" type="xml">
+            <list string="Battery Policies">
+                <field name="name"/>
+                <field name="km_limit"/>
+                <field name="base_price"/>
+                <field name="extra_price"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vinfast_battery_policy_form" model="ir.ui.view">
+        <field name="name">vinfast.battery.policy.form</field>
+        <field name="model">vinfast.battery.policy</field>
+        <field name="arch" type="xml">
+            <form string="Battery Policy">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="km_limit"/>
+                        <field name="base_price"/>
+                        <field name="extra_price"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Wizard: cấu hình dự đoán -->
+    <record id="view_vinfast_revenue_forecast_wizard_form" model="ir.ui.view">
+        <field name="name">vinfast.revenue.forecast.wizard.form</field>
+        <field name="model">vinfast.revenue.forecast.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Dự đoán doanh thu">
+                <group>
+                    <field name="horizon_type"/>
+                    <field name="horizon_value"/>
+                </group>
+                <footer>
+                    <button string="Dự đoán"
+                            type="object"
+                            name="action_forecast"
+                            class="btn-primary"/>
+                    <button string="Hủy" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action mở wizard -->
+    <record id="action_vinfast_revenue_forecast_wizard" model="ir.actions.act_window">
+        <field name="name">Dự đoán doanh thu</field>
+        <field name="res_model">vinfast.revenue.forecast.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- View kết quả dự đoán -->
+    <record id="view_vinfast_revenue_forecast_tree" model="ir.ui.view">
+        <field name="name">vinfast.revenue.forecast.tree</field>
+        <field name="model">vinfast.revenue.forecast</field>
+        <field name="arch" type="xml">
+            <list string="Dự đoán doanh thu">
+                <field name="name"/>
+                <field name="line_count" string="Số lượng"/>
+                <field name="total_revenue" string="Tổng doanh thu" sum="Tổng doanh thu"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_vinfast_revenue_forecast_form" model="ir.ui.view">
+        <field name="name">vinfast.revenue.forecast.form</field>
+        <field name="model">vinfast.revenue.forecast</field>
+        <field name="arch" type="xml">
+            <form string="Dự đoán doanh thu">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="create_date" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="line_count" readonly="1"/>
+                            <field name="total_revenue" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Chi tiết dự đoán">
+                            <field name="forecast_line_ids">
+                                <list string="Chi tiết dự đoán" editable="bottom">
+                                    <field name="forecast_date"/>
+                                    <field name="horizon_type" optional="hide"/>
+                                    <field name="revenue_predicted" sum="Tổng doanh thu"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action và menu xem danh sách bản ghi dự đoán -->
+    <record id="action_vinfast_revenue_forecast" model="ir.actions.act_window">
+        <field name="name">Kết quả dự đoán doanh thu</field>
+        <field name="res_model">vinfast.revenue.forecast</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
+
+

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data noupdate="1">
+    <record id="email_template_supplier_penalty" model="mail.template">
+        <field name="name">Supplier Penalty Notification</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="email_from">${(user.email_formatted) if user else (object.company_id.email or 'qc@company.com')}</field>
+        <field name="email_to">${object.partner_id.email or object.partner_id.email_normalized or ''}</field>
+        <field name="subject">[QC Notice] Issues found in delivery ${object.name}</field>
+        <field name="body_html" type="html"><![CDATA[
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+  <h2 style="color: #875A7B;">Quality Control Notice</h2>
+  
+  <p>Dear ${object.partner_id.name or 'Supplier'},</p>
+  
+  <p>During receiving of the delivery <strong>${object.name}</strong> 
+  % if object.origin:
+    associated with purchase order <em>${object.origin}</em>
+  % endif
+  , quality control found defective/returned products:</p>
+  
+  <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+    <thead>
+      <tr style="background-color: #f0f0f0;">
+        <th style="padding: 10px; text-align: left; border: 1px solid #ddd;">Product</th>
+        <th style="padding: 10px; text-align: right; border: 1px solid #ddd;">Scrap Qty</th>
+        <th style="padding: 10px; text-align: right; border: 1px solid #ddd;">Return Qty</th>
+        <th style="padding: 10px; text-align: right; border: 1px solid #ddd;">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      % for move in object.move_ids:
+        % if move.state == 'done':
+          <% 
+            scraps = env['stock.scrap'].search([
+              ('picking_id', '=', object.id),
+              ('product_id', '=', move.product_id.id),
+              ('state', '=', 'done')
+            ])
+            scrap_qty = sum(scraps.mapped('scrap_qty')) if scraps else 0.0
+            
+            returned_moves = env['stock.move'].search([
+              ('origin_returned_move_id', 'in', move.ids),
+              ('state', '=', 'done')
+            ])
+            return_qty = sum(returned_moves.mapped('move_line_ids.quantity')) if returned_moves else 0.0
+            total_qty = scrap_qty + return_qty
+          %>
+          % if total_qty > 0:
+            <tr>
+              <td style="padding: 8px; border: 1px solid #ddd;">${move.product_id.display_name}</td>
+              <td style="padding: 8px; text-align: right; border: 1px solid #ddd;">${scrap_qty}</td>
+              <td style="padding: 8px; text-align: right; border: 1px solid #ddd;">${return_qty}</td>
+              <td style="padding: 8px; text-align: right; border: 1px solid #ddd; font-weight: bold;">${total_qty}</td>
+            </tr>
+          % endif
+        % endif
+      % endfor
+    </tbody>
+  </table>
+  
+  <p>We have issued a <strong>Vendor Credit Note</strong> automatically for the defective/returned products.</p>
+  
+  <p>Please check your account and respond with corrective actions to prevent future issues.</p>
+  
+  <p style="margin-top: 30px;">
+    Best regards,<br/>
+    <strong>Quality Control Team</strong><br/>
+    ${object.company_id.name or 'Company'}
+  </p>
+</div>
+        ]]></field>
+    </record>
+</data></odoo>

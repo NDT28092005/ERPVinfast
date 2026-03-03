@@ -1,0 +1,56 @@
+<odoo>
+  <record id="view_vinfast_battery_log_tree" model="ir.ui.view">
+    <field name="name">vinfast.battery.log.tree</field>
+    <field name="model">vinfast.battery.log</field>
+    <field name="arch" type="xml">
+      <list string="Battery Logs">
+        <field name="log_date"/>
+        <field name="vin"/>
+        <field name="vehicle_id"/>
+        <field name="odo_reading"/>
+        <field name="previous_odo"/>
+        <field name="km_monthly"/>
+        <field name="amount_total"/>
+        <field name="state"/>
+        <field name="invoice_id"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_vinfast_battery_log_form" model="ir.ui.view">
+    <field name="name">vinfast.battery.log.form</field>
+    <field name="model">vinfast.battery.log</field>
+    <field name="arch" type="xml">
+      <form string="VinFast Battery Log">
+        <sheet>
+          <group>
+            <group>
+              <field name="log_date"/>
+              <field name="vin"/>
+              <field name="vehicle_id"/>
+              <field name="policy_id" readonly="1"/>
+              <field name="state"/>
+            </group>
+            <group>
+              <field name="odo_reading"/>
+              <field name="previous_odo" readonly="1"/>
+              <field name="km_monthly" readonly="1"/>
+              <field name="amount_base" readonly="1"/>
+              <field name="amount_extra" readonly="1"/>
+              <field name="amount_total" readonly="1"/>
+            </group>
+          </group>
+          <group>
+            <field name="invoice_id" readonly="1"/>
+            <field name="error_message" readonly="1"/>
+          </group>
+          <notebook>
+            <page string="Payload">
+              <field name="payload" readonly="1"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

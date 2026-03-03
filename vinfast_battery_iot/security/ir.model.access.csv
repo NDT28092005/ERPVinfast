@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_vinfast_battery_log,access_vinfast_battery_log,model_vinfast_battery_log,base.group_user,1,1,1,1
+access_vinfast_battery_policy,access_vinfast_battery_policy,model_vinfast_battery_policy,base.group_user,1,1,1,1

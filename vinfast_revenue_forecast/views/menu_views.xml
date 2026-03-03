@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menu root - Vinfast Dự đoán doanh thu -->
+    <menuitem id="menu_vinfast_revenue_root"
+              name="Vinfast Dự đoán doanh thu"
+              action="action_vinfast_revenue_forecast"
+              sequence="10"/>
+
+    <!-- Menu con: Chạy dự đoán (Wizard) -->
+    <menuitem id="menu_vinfast_revenue_forecast_wizard"
+              name="Chạy dự đoán"
+              parent="menu_vinfast_revenue_root"
+              action="action_vinfast_revenue_forecast_wizard"
+              sequence="10"/>
+
+    <!-- Menu con: Kết quả dự đoán -->
+    <menuitem id="menu_vinfast_revenue_forecast_result"
+              name="Kết quả dự đoán"
+              parent="menu_vinfast_revenue_root"
+              action="action_vinfast_revenue_forecast"
+              sequence="20"/>
+
+</odoo>
+
+

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Fleet Vehicle Form View to add Battery Policy -->
+    <record id="view_fleet_vehicle_form_vinfast" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.vinfast</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Battery Policy in DRIVER section (after driver_id) -->
+            <xpath expr="//field[@name='driver_id']" position="after">
+                <field name="battery_policy_id" string="Battery Policy" 
+                       options="{'no_create': True, 'no_create_edit': True}"
+                       placeholder="Select battery billing policy"/>
+            </xpath>
+            
+            <!-- Make VIN field more visible -->
+            <xpath expr="//field[@name='vin_sn']" position="attributes">
+                <attribute name="required">1</attribute>
+                <attribute name="placeholder">e.g. VIN_DEMO_001</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Fleet Vehicle Tree View - VIN already exists, just make it visible -->
+    <record id="view_fleet_vehicle_tree_vinfast" model="ir.ui.view">
+        <field name="name">fleet.vehicle.tree.vinfast</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_tree"/>
+        <field name="arch" type="xml">
+            <!-- Make VIN column visible by default (it's already there but optional="hide") -->
+            <xpath expr="//field[@name='vin_sn']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Fleet Vehicle Search View to handle license_plate field -->
+    <record id="view_fleet_vehicle_search_vinfast" model="ir.ui.view">
+        <field name="name">fleet.vehicle.search.vinfast</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_search"/>
+        <field name="arch" type="xml">
+            <!-- Fix name field filter_domain to remove license_plate reference if field doesn't exist -->
+            <xpath expr="//field[@name='name' and @filter_domain]" position="attributes">
+                <attribute name="filter_domain">[('name', 'ilike', self)]</attribute>
+            </xpath>
+            <!-- Hide license_plate field from search instead of removing it (safer for other modules) -->
+            <xpath expr="//field[@name='license_plate' and not(@filter_domain)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

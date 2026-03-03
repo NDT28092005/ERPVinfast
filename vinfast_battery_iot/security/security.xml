@@ -1,0 +1,8 @@
+<odoo>
+  <data>
+    <record id="group_vinfast_battery_user" model="res.groups">
+      <field name="name">VinFast Battery User</field>
+      <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+  </data>
+</odoo>

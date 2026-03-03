@@ -1,0 +1,20 @@
+<odoo>
+  <menuitem id="vinfast_root_menu" name="VinFast" sequence="50"/>
+  <menuitem id="vinfast_battery_menu" name="Battery Billing" parent="vinfast_root_menu" sequence="10"/>
+
+  <record id="action_vinfast_battery_policy" model="ir.actions.act_window">
+    <field name="name">Battery Policies</field>
+    <field name="res_model">vinfast.battery.policy</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_vinfast_policies" name="Policies" parent="vinfast_battery_menu" action="action_vinfast_battery_policy"/>
+
+  <record id="action_vinfast_battery_log" model="ir.actions.act_window">
+    <field name="name">Battery Logs</field>
+    <field name="res_model">vinfast.battery.log</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_vinfast_logs" name="Logs" parent="vinfast_battery_menu" action="action_vinfast_battery_log"/>
+</odoo>

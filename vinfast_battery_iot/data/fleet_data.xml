@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Create VinFast Manufacturer (Brand) -->
+        <record id="fleet_vehicle_brand_vinfast" model="fleet.vehicle.model.brand">
+            <field name="name">VinFast</field>
+        </record>
+
+        <!-- Create VinFast Models -->
+        <record id="fleet_vehicle_model_vf8" model="fleet.vehicle.model">
+            <field name="name">VF8</field>
+            <field name="brand_id" ref="fleet_vehicle_brand_vinfast"/>
+        </record>
+
+        <record id="fleet_vehicle_model_vf9" model="fleet.vehicle.model">
+            <field name="name">VF9</field>
+            <field name="brand_id" ref="fleet_vehicle_brand_vinfast"/>
+        </record>
+
+        <record id="fleet_vehicle_model_vfe34" model="fleet.vehicle.model">
+            <field name="name">VFe34</field>
+            <field name="brand_id" ref="fleet_vehicle_brand_vinfast"/>
+        </record>
+
+        <record id="fleet_vehicle_model_vf5" model="fleet.vehicle.model">
+            <field name="name">VF5</field>
+            <field name="brand_id" ref="fleet_vehicle_brand_vinfast"/>
+        </record>
+
+        <record id="fleet_vehicle_model_vf6" model="fleet.vehicle.model">
+            <field name="name">VF6</field>
+            <field name="brand_id" ref="fleet_vehicle_brand_vinfast"/>
+        </record>
+
+        <record id="fleet_vehicle_model_vf7" model="fleet.vehicle.model">
+            <field name="name">VF7</field>
+            <field name="brand_id" ref="fleet_vehicle_brand_vinfast"/>
+        </record>
+    </data>
+</odoo>
+
